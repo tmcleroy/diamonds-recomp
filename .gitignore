@@ -1,0 +1,14 @@
+work/
+build/
+roms
+*.rsrc
+*.img
+*.dsk
+*.hfs
+*.save
+__pycache__/
+*.apk
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
