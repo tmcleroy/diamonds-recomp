@@ -14,8 +14,18 @@ as native programs on macOS and Android. It is not meant to become a full-featur
 | ![Diamonds in color, level 1](docs/screenshots/color-play.png) | ![Diamonds in black and white, level 1](docs/screenshots/bw-play.png) |
 | ![The title screen in color](docs/screenshots/color-title.png) | ![The title screen in black and white](docs/screenshots/bw-title.png) |
 
-**No game files are included, and there are no downloads.** You need your own copy of version 2.0.4 and have to build the program
-yourself.
+**No game files are included.** You need your own copy of version 2.0.4.
+
+## Install
+
+Get the download for your system from the [latest release](https://github.com/tmcleroy/diamonds-recomp/releases/latest).
+
+- **macOS 11 or later**, Apple silicon or Intel: unzip **Diamonds-macOS.zip** and move the app to Applications. It isn't notarized by
+  Apple, so macOS blocks it the first time: open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**.
+- **Android 9 or later**, 64-bit ARM: open **Diamonds-android.apk** on the phone and allow installing from that source.
+
+Then choose your copy of the games: an HFS disk image with `Diamonds`, `More Diamonds` or both on it. It is only read. It should have a
+System Folder too, because the lettering comes from the Mac fonts in it.
 
 ## What works
 
@@ -37,14 +47,13 @@ rewritten. There is no emulator, and no Mac ROM is needed.
 
 ## Building
 
-You need a Mac with CMake, Ninja, Python 3 and SDL 3, and your copy of the games on an HFS disk image. The image is only read. It
-should have a System Folder too, because the lettering comes from the Mac fonts in it.
+You only need this to change the program. It takes a Mac with CMake, Ninja, Python 3 and SDL 3, and the same disk image.
 
-    make translate IMAGE=/path/to/disk.img   # your game's code into C++; don't share what it makes
+    make translate IMAGE=/path/to/disk.img   # your game's code into C++; never commit what it makes
     make app                                 # build/Diamonds.app
     make android                             # build/Diamonds-android.apk (Android SDK, NDK 27.2, JDK 17)
 
-The image must have both games on it, named `Diamonds` and `More Diamonds`. More for developers is in
+To build, the image must have both games on it, named `Diamonds` and `More Diamonds`. More for developers is in
 [PROGRESS.md](games/diamonds/PROGRESS.md).
 
 ## Controls

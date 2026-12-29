@@ -5,7 +5,7 @@
 # make android     build/Diamonds-android.apk
 IMAGE ?= $(firstword $(wildcard roms/*.img))
 GAMES = diamonds more_diamonds
-.PHONY: all translate app android check audit
+.PHONY: all translate app android check audit release
 all:
 	cmake -S . -B build/mac -G Ninja > /dev/null
 	cmake --build build/mac
@@ -19,3 +19,5 @@ check: all
 	tools/check.sh "$(IMAGE)"
 audit:
 	tools/audit.sh
+release:
+	tools/release.sh
