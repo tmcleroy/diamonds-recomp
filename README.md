@@ -7,6 +7,8 @@ as native programs on macOS and Android. It is not meant to become a full-featur
 ([CPS-2 Recomp](https://github.com/tmcleroy/cps2recomp), [Neogecomp](https://github.com/tmcleroy/neogecomp),
 [Soulcalibur II](https://github.com/tmcleroy/soulcalibur2-recomp)): expect rough edges, and no regular updates or support.
 
+![Playing on an Android phone: first in black and white, then in color](docs/screenshots/demo.gif)
+
 | Color, 640x480 | Black and white, 512x342 |
 |---|---|
 | ![Diamonds in color, level 1](docs/screenshots/color-play.png) | ![Diamonds in black and white, level 1](docs/screenshots/bw-play.png) |
