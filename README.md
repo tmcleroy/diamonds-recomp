@@ -1,5 +1,7 @@
 # Diamonds Recomp
 
+**[Join me on Discord](https://discord.gg/cyVJBEgvbE)**
+
 **A quick and dirty proof of concept.** It runs the 1990s Macintosh brick-breakers *Diamonds* and *More Diamonds* (Varcon Systems)
 as native programs on macOS and Android. It is not meant to become a full-featured port like my other recomps
 ([CPS-2 Recomp](https://github.com/tmcleroy/cps2recomp), [Neogecomp](https://github.com/tmcleroy/neogecomp),
