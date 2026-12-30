@@ -243,6 +243,12 @@ void SaveGame() {
     w16(0x220, memErr), w16(0xA60, resErr);
 }
 
+// A level is being played. The game turns its menu bar off then, and takes keys only.
+bool InLevel() {
+    const uint32_t w = FrontWindow();
+    return w && w == r32(r32(0x904) + static_cast<uint32_t>(s_available[static_cast<size_t>(s_game)].gameWindow));
+}
+
 bool s_inGame;
 bool SDLCALL Leaving(void *, SDL_Event *e) { // (told at once, from within Frame's SDL_PollEvent: Android may never bring the app back)
     if (e->type == SDL_EVENT_WILL_ENTER_BACKGROUND && s_inGame) SaveGame();
@@ -311,10 +317,16 @@ struct WindowHost : Host {
         if (button == 0) release = true, Release(false);
     }
     void Pause() {
-        List m{"Paused", "", {{"Resume", 1}, {s_muted ? "Sound: off" : "Sound: on", 2}, {"Quit to the start screen", 3}}};
+        List m{"Paused", "", {{"Resume", 1}}};
+        if (InLevel()) m.rows.push_back({"Restart level", 4});
+        const size_t sound = m.rows.size();
+        m.rows.push_back({s_muted ? "Sound: off" : "Sound: on", 2});
+        m.rows.push_back({"Quit to the start screen", 3});
         SDL_PauseAudioStreamDevice(s_audio);
         s_steerPad = s_steerTouch = 0;
         Steer();
+        if (pointing) release = true, Release(true); // (fingers let go while the menu is open go unseen)
+        steering = pointing = 0;
         for (bool open = true; open;) {
             Show(&m);
             SDL_Event e;
@@ -324,8 +336,9 @@ struct WindowHost : Host {
                 if (e.type == SDL_EVENT_QUIT) g_quit = s_quitProgram = true, open = false;
                 const int id = m.Event(e);
                 if (id == -1 || id == 1) open = false;
-                if (id == 2) s_muted = !s_muted, m.rows[1].text = s_muted ? "Sound: off" : "Sound: on", SaveSettings();
+                if (id == 2) s_muted = !s_muted, m.rows[sound].text = s_muted ? "Sound: off" : "Sound: on", SaveSettings();
                 if (id == 3) g_quit = true, open = false;
+                if (id == 4) KeyEvent(0x0F, 'r', true), KeyEvent(0x0F, 'r', false), open = false; // (the game's own key for it)
             } while (open && SDL_PollEvent(&e));
         }
         SDL_ResumeAudioStreamDevice(s_audio);
@@ -360,6 +373,8 @@ struct WindowHost : Host {
             const float x = e.tfinger.x * s_outW, y = e.tfinger.y * s_outH;
             const bool down = e.type == SDL_EVENT_FINGER_DOWN, up = e.type == SDL_EVENT_FINGER_UP || e.type == SDL_EVENT_FINGER_CANCELED;
             if (down && In(MenuZone(), x, y) && x > s_place.x + s_place.w) { paused = true; break; }
+            // The menu bar is off during a level: a tap there (or just below, it is thin) opens the port's menu
+            if (down && InLevel() && x >= s_place.x && x < s_place.x + s_place.w && y < s_place.y + s_place.h * 0.08f) { paused = true; break; }
             if (down) {
                 if (In(SteerZone(-1), x, y) || In(SteerZone(1), x, y)) steering = e.tfinger.fingerID, s_steerTouch = x < s_outW / 2.f ? -1 : 1;
                 else if (!pointing) pointing = e.tfinger.fingerID, Point(x, y, -1), Point(x, y, 1);

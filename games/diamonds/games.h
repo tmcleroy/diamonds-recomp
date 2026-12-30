@@ -9,5 +9,6 @@ struct GameInfo {
     uint64_t hash;
     const macrecomp::NativeCode *code;
     std::vector<uint32_t> save; // the game's own routines that write its settings and scores, which it runs only when it quits
+    int gameWindow; // where the window that levels are played in is kept, from a5
 };
 const std::vector<GameInfo> &Games();

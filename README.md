@@ -63,7 +63,8 @@ To build, the image must have both games on it, named `Diamonds` and `More Diamo
 | Steer | Left, Right | Hold the arrows | D-pad, left stick |
 | Play | Click Play, or Cmd+P | Tap Play | A |
 | Pause | P | | Y |
-| Menu | Esc | Back, or the three bars | Start |
+| Restart the level (costs a ball) | R | Menu, then Restart level | Start, then Restart level |
+| Menu | Esc | Back, the three bars, or the menu bar during a level | Start |
 
 ## License
 

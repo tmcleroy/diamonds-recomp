@@ -236,7 +236,7 @@ static void SelectWindow(uint32_t w) {
     s_windows.insert(s_windows.begin(), w);
     Rearrange(RegionOp(covered, RectRegion(StructureRect(w)), 0));
 }
-static uint32_t FrontWindow() {
+uint32_t FrontWindow() {
     for (uint32_t w : s_windows) if (Visible(w)) return w;
     return 0;
 }

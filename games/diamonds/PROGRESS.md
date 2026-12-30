@@ -16,7 +16,8 @@ translated into a namespace of its own, so one program holds both.
   runs them when the player leaves, after a name is entered and when Android puts the app away.
 - Windows: title -0x5A2(a5), game -0x5A6, editor -0x59E, help -0x59A. Offscreen ports are 108 bytes, so nothing may be written past that.
 - CopyBits masks with the window's visRgn while another port is current: the current port's clip counts only for its own bits.
-- Cmd+P plays from the title; P pauses in a game.
+- Cmd+P plays from the title; P pauses in a game. During a level the game ignores the mouse, its menu bar too, and takes keys: R restarts
+  the level for a ball, Q ends the game, M music, B brick sounds, 1 2 3 the volume.
 
 ## Not done
 - File dialogs are cancelled: no importing or exporting levels, no picture as the background. The color picker too.

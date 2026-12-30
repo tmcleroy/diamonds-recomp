@@ -139,6 +139,7 @@ void AddFonts(const std::vector<Resource> &from);
 // --- QuickDraw, for the other managers ---
 enum class Front { Other, Buttons, Dialog, TextDialog }; // the front window: with buttons of its own, a dialog, one to type in
 Front FrontKind();
+uint32_t FrontWindow();
 
 struct Region {
     Rect box;                       // empty: nothing
