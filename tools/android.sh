@@ -48,6 +48,7 @@ if [ -n "${RELEASE:-}" ]; then
     . "$HOME/.config/diamonds/android-signing.env"
     set -- -PkeyStore="$KEYSTORE" -PkeyStorePassword="$KEYSTORE_PASSWORD" -PkeyAlias="$KEY_ALIAS" -PkeyPassword="$KEY_PASSWORD"
 fi
-(cd "$ROOT/android" && ./gradlew --console=plain -q assembleRelease -PstagedDir="$STAGED" -PsdlDir="$DEPS/SDL3-$SDL_VERSION" "$@")
+CODE=$(awk -F. '{print $1 * 10000 + $2 * 100 + $3}' "$ROOT/VERSION") # (Android's own version number, which must go up)
+(cd "$ROOT/android" && ./gradlew --console=plain -q assembleRelease -PversionCode="$CODE" -PstagedDir="$STAGED" -PsdlDir="$DEPS/SDL3-$SDL_VERSION" "$@")
 cp "$ROOT/android/app/build/outputs/apk/release/app-release.apk" "$OUT"
 echo "wrote $OUT ($(du -h "$OUT" | cut -f1))"
