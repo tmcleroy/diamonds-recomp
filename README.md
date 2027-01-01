@@ -4,7 +4,7 @@
 
 **A quick and dirty proof of concept.** It runs the 1990s Macintosh brick-breakers *Diamonds* and *More Diamonds* (Varcon Systems)
 as native programs on macOS and Android. It is not meant to become a full-featured port like my other recomps
-([CPS-2 Recomp](https://github.com/tmcleroy/cps2recomp), [Neogecomp](https://github.com/tmcleroy/neogecomp),
+([MARE](https://github.com/tmcleroy/mare), [CPS-2 Recomp](https://github.com/tmcleroy/cps2recomp), [Neogecomp](https://github.com/tmcleroy/neogecomp),
 [Soulcalibur II](https://github.com/tmcleroy/soulcalibur2-recomp)): expect rough edges, and no regular updates or support.
 
 ![Playing on an Android phone: first in black and white, then in color](docs/screenshots/demo.gif)
